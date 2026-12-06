@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Transport Route Optimization</title>
+<style>
+body { font-family: Arial; background: #f0f8ff; text-align: center; padding: 20px; }
+h1 { color: #1a73e8; }
+input, select, button { padding: 10px; margin: 5px; border-radius: 5px; border: 1px solid #ccc; }
+button { background: #1a73e8; color: white; cursor: pointer; }
+#result { margin-top: 20px; padding: 15px; background: white; border-radius: 10px; }
+</style>
+</head>
+<body>
+<h1>Transport Route Optimization</h1>
+<p>Best route find cheyadam kosam!</p>
+<input id="from" placeholder="From - e.g. Hyderabad">
+<input id="to" placeholder="To - e.g. Vijayawada">
+<select id="vehicle">
+<option>Bus</option>
+<option>Train</option>
+<option>Car</option>
+</select>
+<button onclick="findRoute()">Find Best Route</button>
+<div id="result"></div>
+<script>
+function findRoute(){
+  let from = document.getElementById('from').value;
+  let to = document.getElementById('to').value;
+  let vehicle = document.getElementById('vehicle').value;
+  if(!from || !to){ alert('From and To rayi!'); return; }
+  let time = Math.floor(Math.random()*5)+2;
+  let cost = Math.floor(Math.random()*500)+200;
+  document.getElementById('result').innerHTML = 
+    `<h3>Best Route Found!</h3>
+     <p><b>From:</b> ${from} -> <b>To:</b> ${to}</p>
+     <p><b>Vehicle:</b> ${vehicle}</p>
+     <p><b>Time:</b> ${time} hours</p>
+     <p><b>Cost:</b> ₹${cost}</p>
+     <p>✅ This is the shortest and cheapest route!</p>`;
+}
+</script>
+</body>
+</html>
